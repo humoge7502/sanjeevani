@@ -7,11 +7,11 @@
 -r requirements.txt
 
 pytest==9.2.0
-httpx==0.28.1
+httpx==0.29.0
 
 # Lint and typecheck. `scripts/verify.sh` runs both, so a missing tool is a
 # verification failure rather than a silent skip.
-ruff==0.17.3
+ruff==0.17.6
 mypy==2.4.1
 
 # Dependency vulnerability audit (verify.sh gate). Audits the pinned runtime
@@ -23,5 +23,5 @@ pip-audit==2.10.1
 # installed, pyproject.toml ([tool.mypy]) does NOT need `ignore_missing_imports`
 # overrides for `yaml` or `networkx` -- and pyyaml/networkx calls are actually
 # typechecked instead of being silenced.
-types-PyYAML==6.0.12.20261030
-types-networkx==3.6.1.20261029
+types-PyYAML==6.0.12.20261122
+types-networkx==3.6.1.20261126
