@@ -30,7 +30,13 @@ export default defineConfig({
   retries: 0,
 
   timeout: 60_000,
-  expect: { timeout: 10_000 },
+  // 30s, not the fixture suite's 10s: the hero run is synchronous
+  // (M1 -> MILP plan + ranked solves -> compliance -> approval gate),
+  // and a cold optimizer solve on a shared CI runner exceeds 10s
+  // before APPROVE reaches `awaiting`. Assertions are unchanged —
+  // the stage must still arrive, just with a budget sized for a
+  // real solve instead of the instant fixture.
+  expect: { timeout: 30_000 },
 
   reporter: process.env["CI"] ? [["list"], ["html", { open: "never" }]] : [["list"]],
 
